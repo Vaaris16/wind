@@ -1,4 +1,4 @@
-use crate::{SHELL_BUILTIN, command::Command};
+use crate::{SHELL_BUILTIN, command::Command, commands::utils::find_executable};
 
 pub struct TypeCommand;
 
@@ -8,7 +8,12 @@ impl Command for TypeCommand {
             if SHELL_BUILTIN.contains(arg) {
                 println!("{}: is a shell builtin", arg)
             } else {
-                println!("{}: not found", arg)
+                let exe_file = find_executable(arg);
+                if let Some(exe_file_path) = exe_file {
+                    println!("{} is {}", arg, exe_file_path);
+                } else {
+                    println!("{}: command not found", arg);
+                }
             }
         }
     }
