@@ -12,8 +12,12 @@ fn main() {
 
         let mut command = String::new();
         io::stdin().read_line(&mut command).unwrap();
-
         let command_args: Vec<&str> = command.split_whitespace().collect();
+
+        if command_args.is_empty() {
+            continue;
+        }
+
         match_command(command_args[0]).execute(&command_args);
     }
 }
