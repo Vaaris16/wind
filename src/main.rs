@@ -1,5 +1,10 @@
 use std::io::{self, Write};
 
+use crate::command::match_command;
+
+mod command;
+mod commands;
+
 fn main() {
     loop {
         print!("$ ");
@@ -7,6 +12,8 @@ fn main() {
 
         let mut command = String::new();
         io::stdin().read_line(&mut command).unwrap();
-        println!("{}: command not found", command.trim());
+
+        let command_args: Vec<&str> = command.split_whitespace().collect();
+        match_command(command_args[0]).execute(&command_args);
     }
 }
