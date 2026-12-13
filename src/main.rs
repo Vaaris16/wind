@@ -5,6 +5,8 @@ use crate::command::match_command;
 mod command;
 mod commands;
 
+pub const SHELL_BUILTIN: [&str; 3] = ["exit", "echo", "type"];
+
 fn main() {
     loop {
         print!("$ ");
