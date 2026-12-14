@@ -3,8 +3,8 @@ use crate::{command::Command, commands::utils::find_executable};
 pub struct CustomCommand;
 
 impl Command for CustomCommand {
-    fn execute(&self, args: &[&str]) {
-        let exe_file = find_executable(args[0]);
+    fn execute(&self, args: Vec<String>) {
+        let exe_file = find_executable(&args[0]);
 
         match exe_file {
             Some(file) => {

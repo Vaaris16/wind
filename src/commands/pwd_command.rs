@@ -5,7 +5,7 @@ use crate::command::Command;
 pub struct PwdCommand;
 
 impl Command for PwdCommand {
-    fn execute(&self, args: &[&str]) {
+    fn execute(&self, args: Vec<String>) {
         if args.len() > 1 {
             println!("{}: too many arguments", args[0]);
         } else {

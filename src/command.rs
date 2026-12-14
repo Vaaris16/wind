@@ -4,7 +4,7 @@ use crate::commands::{
 };
 
 pub trait Command {
-    fn execute(&self, args: &[&str]);
+    fn execute(&self, args: Vec<String>);
 }
 
 pub fn match_command(name: &str) -> Box<dyn Command> {
