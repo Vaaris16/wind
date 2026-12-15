@@ -27,9 +27,15 @@ fn lexer(input: &str) -> Vec<String> {
             '\'' if matches!(state, LexerState::SingleQuote) => state = LexerState::None,
             '\"' if matches!(state, LexerState::None) => state = LexerState::DoubleQuote,
             '\"' if matches!(state, LexerState::DoubleQuote) => state = LexerState::None,
-            '\\' => {
+            '\\' if !matches!(state, LexerState::SingleQuote) => {
                 if let Some(next) = chars.peek() {
-                    current.push(next.to_owned());
+                    if matches!(state, LexerState::DoubleQuote) {
+                        if matches!(next, '\"' | '\\') {
+                            current.push(next.to_owned());
+                        }
+                    } else {
+                        current.push(next.to_owned());
+                    }
                 }
             }
             c if c.is_whitespace() && matches!(state, LexerState::None) => {

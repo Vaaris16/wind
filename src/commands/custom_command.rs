@@ -8,7 +8,7 @@ impl Command for CustomCommand {
 
         match exe_file {
             Some(file) => {
-                std::process::Command::new(file)
+                std::process::Command::new(&file)
                     .args(&args[1..])
                     .status()
                     .expect("failed to run command");
