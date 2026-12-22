@@ -1,9 +1,13 @@
 use std::io::{self, Write, stdout};
 
-use crate::command::command_factory;
+use crate::{command::command_factory, lexer::get_command_args};
 
+mod check_builtin;
 mod command;
 mod commands;
+mod lexer;
+
+pub const BUILTIN_COMMANDS: [&str; 3] = ["type", "exit", "echo"];
 
 fn main() {
     loop {
@@ -19,8 +23,9 @@ fn main() {
             continue;
         }
 
-        let command_args: Vec<&str> = command.split_whitespace().collect();
+        let command_args: Vec<String> = get_command_args(&command);
 
         command_factory(&command_args[0]).execute(&command_args);
+        io::stdout().flush().unwrap();
     }
 }
