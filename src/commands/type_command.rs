@@ -1,4 +1,4 @@
-use crate::{check_builtin::check_builtin, command::Command};
+use crate::{check_builtin::check_builtin, command::Command, commands::utils::get_executable};
 
 pub struct TypeCommand;
 
@@ -10,7 +10,14 @@ impl Command for TypeCommand {
             for arg in args.iter().skip(1) {
                 match check_builtin(arg) {
                     true => println!("{}: is a shell builtin", arg),
-                    false => println!("{}: command not found", arg),
+                    false => {
+                        for arg in args.iter().skip(1) {
+                            match get_executable(&arg) {
+                                Some(path) => println!("{} is {}", arg, path.to_string_lossy()),
+                                None => println!("{}: command not found", arg),
+                            }
+                        }
+                    }
                 }
             }
         }

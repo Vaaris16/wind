@@ -21,7 +21,6 @@ pub fn get_command_args(command: &str) -> Vec<String> {
             '\"' if matches!(state, LexerStates::DoubleQuote) => state = LexerStates::None,
             c if c.is_whitespace() && matches!(state, LexerStates::None) => {
                 if !current.is_empty() {
-                    chars.next();
                     args.push(take(&mut current));
                 }
             }
