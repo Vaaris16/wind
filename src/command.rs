@@ -1,6 +1,6 @@
 use crate::commands::{
     custom_command::CustomCommand, echo_command::EchoCommand, exit_command::ExitCommand,
-    type_command::TypeCommand,
+    pwd_command::PwdCommand, type_command::TypeCommand,
 };
 
 pub trait Command {
@@ -12,6 +12,7 @@ pub fn command_factory(command: &str) -> Box<dyn Command> {
         "echo" => Box::new(EchoCommand),
         "exit" => Box::new(ExitCommand),
         "type" => Box::new(TypeCommand),
+        "pwd" => Box::new(PwdCommand),
         _ => Box::new(CustomCommand),
     }
 }
