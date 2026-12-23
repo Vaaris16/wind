@@ -6,7 +6,7 @@ pub struct CdCommand;
 
 impl Command for CdCommand {
     fn execute(&self, args: &[String]) {
-        if args.len() == 1 {
+        if args.len() == 1 || args[0] == "~" {
             let home_dir = match home_dir() {
                 Some(p) => p,
                 None => {
