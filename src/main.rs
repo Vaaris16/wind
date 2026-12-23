@@ -7,7 +7,7 @@ mod command;
 mod commands;
 mod lexer;
 
-pub const BUILTIN_COMMANDS: [&str; 4] = ["type", "exit", "echo", "pwd"];
+pub const BUILTIN_COMMANDS: [&str; 5] = ["type", "exit", "echo", "pwd", "cd"];
 
 fn main() {
     loop {
