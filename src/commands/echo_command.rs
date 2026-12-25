@@ -3,7 +3,12 @@ use crate::{command::Command, commands::utils::write_stdout};
 pub struct EchoCommand;
 
 impl Command for EchoCommand {
-    fn execute(&self, args: &[String], stdout: &mut dyn std::io::prelude::Write) {
+    fn execute(
+        &self,
+        args: &[String],
+        stdout: &mut dyn std::io::prelude::Write,
+        stderr: &mut dyn std::io::prelude::Write,
+    ) {
         if args.len() == 1 {
             write_stdout(stdout, "\n");
         } else {

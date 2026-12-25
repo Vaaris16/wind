@@ -1,15 +1,32 @@
-use std::env::current_dir;
+use std::{env::current_dir, fmt::format};
 
-use crate::{command::Command, commands::utils::write_stdout};
+use crate::{
+    command::Command,
+    commands::utils::{write_stderr, write_stdout},
+};
 
 pub struct PwdCommand;
 
 impl Command for PwdCommand {
-    fn execute(&self, args: &[String], stdout: &mut dyn std::io::prelude::Write) {
+    fn execute(
+        &self,
+        args: &[String],
+        stdout: &mut dyn std::io::prelude::Write,
+        stderr: &mut dyn std::io::prelude::Write,
+    ) {
         if args.len() > 1 {
-            eprintln!("{}: too many arguments", args[0]);
+            let too_many_args = format!("{}: too many arguments", args[0]);
+            write_stderr(stderr, &too_many_args);
         } else {
-            let current_dir = current_dir().expect("failed to retrieve current directory");
+            let current_dir = match current_dir() {
+                Ok(dir) => dir,
+                Err(e) => {
+                    let err_dir = format!("{}: failed to retrieve current directory", e);
+                    write_stderr(stderr, &err_dir);
+                    return;
+                }
+            };
+
             let pwd_output = format!("{}", current_dir.to_string_lossy());
             write_stdout(stdout, &pwd_output);
         }

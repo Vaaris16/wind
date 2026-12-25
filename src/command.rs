@@ -6,7 +6,7 @@ use crate::commands::{
 };
 
 pub trait Command {
-    fn execute(&self, args: &[String], stdout: &mut dyn Write);
+    fn execute(&self, args: &[String], stdout: &mut dyn Write, stderr: &mut dyn Write);
 }
 
 pub fn command_factory(command: &str) -> Box<dyn Command> {

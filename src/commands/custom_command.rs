@@ -1,12 +1,17 @@
 use crate::{
     command::Command,
-    commands::utils::{get_executable, write_stdout},
+    commands::utils::{get_executable, write_stderr, write_stdout},
 };
 
 pub struct CustomCommand;
 
 impl Command for CustomCommand {
-    fn execute(&self, args: &[String], stdout: &mut dyn std::io::prelude::Write) {
+    fn execute(
+        &self,
+        args: &[String],
+        stdout: &mut dyn std::io::prelude::Write,
+        stderr: &mut dyn std::io::prelude::Write,
+    ) {
         match get_executable(&args[0]) {
             Some(path) => {
                 let result = std::process::Command::new(path)
@@ -17,13 +22,21 @@ impl Command for CustomCommand {
                         write_stdout(stdout, &String::from_utf8_lossy(&ot.stdout))
                     }
                     Ok(ste) => {
-                        let stderr = String::from_utf8_lossy(&ste.stderr);
-                        eprintln!("{}: error: {}", ste.status, stderr)
+                        let stde = String::from_utf8_lossy(&ste.stderr);
+                        let stderr_output =
+                            format!("{}({})\n", stde.trim_matches('\n'), ste.status);
+                        write_stderr(stderr, &stderr_output);
                     }
-                    Err(e) => eprintln!("{}: failed to execute command", e),
+                    Err(e) => {
+                        let err = format!("{}: failed to execute command", e);
+                        write_stderr(stderr, &err);
+                    }
                 }
             }
-            None => eprintln!("{}: command not found", args[0]),
+            None => {
+                let not_found = format!("{}: command not found", args[0]);
+                write_stderr(stderr, &not_found);
+            }
         };
     }
 }
