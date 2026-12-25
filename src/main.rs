@@ -37,7 +37,7 @@ fn main() {
 }
 
 fn get_stdout(args: &mut Vec<String>) -> io::Result<Box<dyn Write>> {
-    match args.iter().position(|arg| arg == ">") {
+    match args.iter().position(|arg| arg == ">" || arg == "1>") {
         Some(index) => {
             let Some(file_name) = args.get(index + 1).cloned() else {
                 return Err(io::Error::new(
