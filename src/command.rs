@@ -1,10 +1,12 @@
+use std::io::Write;
+
 use crate::commands::{
     cd_command::CdCommand, custom_command::CustomCommand, echo_command::EchoCommand,
     exit_command::ExitCommand, pwd_command::PwdCommand, type_command::TypeCommand,
 };
 
 pub trait Command {
-    fn execute(&self, args: &[String]);
+    fn execute(&self, args: &[String], stdout: &mut dyn Write);
 }
 
 pub fn command_factory(command: &str) -> Box<dyn Command> {

@@ -1,4 +1,7 @@
-use std::io::{self, Write, stdout};
+use std::{
+    fs::File,
+    io::{self, Write},
+};
 
 use crate::{command::command_factory, lexer::get_command_args};
 
@@ -23,9 +26,29 @@ fn main() {
             continue;
         }
 
-        let command_args: Vec<String> = get_command_args(&command);
+        let mut command_args: Vec<String> = get_command_args(&command);
 
-        command_factory(&command_args[0]).execute(&command_args);
+        let stdout: &mut dyn Write =
+            &mut get_stdout(&mut command_args).expect("failed to set stdout");
+
+        command_factory(&command_args[0]).execute(&command_args, stdout);
         io::stdout().flush().unwrap();
+    }
+}
+
+fn get_stdout(args: &mut Vec<String>) -> io::Result<Box<dyn Write>> {
+    match args.iter().position(|arg| arg == ">") {
+        Some(index) => {
+            let Some(file_name) = args.get(index + 1).cloned() else {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidData,
+                    "wind: expected file name",
+                ));
+            };
+
+            args.drain(index..=index + 1);
+            Ok(Box::new(File::create(file_name)?))
+        }
+        None => Ok(Box::new(io::stdout())),
     }
 }

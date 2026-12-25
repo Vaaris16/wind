@@ -1,5 +1,6 @@
 use std::{
     env,
+    io::Write,
     path::{Path, PathBuf},
 };
 
@@ -17,4 +18,10 @@ pub fn get_executable(exe_name: &str) -> Option<PathBuf> {
     }
 
     None
+}
+
+pub fn write_stdout(stdout: &mut dyn Write, output: &str) {
+    if let Err(e) = stdout.write_all(output.as_bytes()) {
+        eprintln!("{}: failed to write output", e);
+    }
 }

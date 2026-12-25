@@ -1,11 +1,11 @@
-use std::env::{current_dir, home_dir, set_current_dir};
+use std::env::{home_dir, set_current_dir};
 
 use crate::command::Command;
 
 pub struct CdCommand;
 
 impl Command for CdCommand {
-    fn execute(&self, args: &[String]) {
+    fn execute(&self, args: &[String], _stdout: &mut dyn std::io::prelude::Write) {
         if args.len() == 1 || args[0] == "~" {
             let home_dir = match home_dir() {
                 Some(p) => p,

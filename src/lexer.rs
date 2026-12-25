@@ -11,9 +11,9 @@ pub fn get_command_args(command: &str) -> Vec<String> {
     let mut current = String::new();
     let mut args = Vec::new();
 
-    let mut chars = command.chars().peekable();
+    let chars = command.chars().peekable();
 
-    while let Some(ch) = chars.next() {
+    for ch in chars {
         match ch {
             '\'' if matches!(state, LexerStates::None) => state = LexerStates::SingleQuote,
             '\'' if matches!(state, LexerStates::SingleQuote) => state = LexerStates::None,
