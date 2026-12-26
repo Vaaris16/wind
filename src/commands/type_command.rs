@@ -19,7 +19,7 @@ impl Command for TypeCommand {
             for arg in args.iter().skip(1) {
                 match check_builtin(arg) {
                     true => {
-                        let is_shell_builtin = format!("{}: is a shell builtin", arg);
+                        let is_shell_builtin = format!("{}: is a shell builtin\n", arg);
                         write_stdout(stdout, &is_shell_builtin)
                     }
                     false => {
@@ -27,11 +27,11 @@ impl Command for TypeCommand {
                             match get_executable(arg) {
                                 Some(path) => {
                                     let custom_command =
-                                        format!("{} is {}", arg, path.to_string_lossy());
+                                        format!("{} is {}\n", arg, path.to_string_lossy());
                                     write_stdout(stdout, &custom_command)
                                 }
                                 None => {
-                                    let not_found = format!("{}: command not found", arg);
+                                    let not_found = format!("{}: command not found\n", arg);
                                     write_stderr(stderr, &not_found);
                                 }
                             }

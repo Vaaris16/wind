@@ -15,19 +15,19 @@ impl Command for PwdCommand {
         stderr: &mut dyn std::io::prelude::Write,
     ) {
         if args.len() > 1 {
-            let too_many_args = format!("{}: too many arguments", args[0]);
+            let too_many_args = format!("{}: too many arguments\n", args[0]);
             write_stderr(stderr, &too_many_args);
         } else {
             let current_dir = match current_dir() {
                 Ok(dir) => dir,
                 Err(e) => {
-                    let err_dir = format!("{}: failed to retrieve current directory", e);
+                    let err_dir = format!("{}: failed to retrieve current directory\n", e);
                     write_stderr(stderr, &err_dir);
                     return;
                 }
             };
 
-            let pwd_output = format!("{}", current_dir.to_string_lossy());
+            let pwd_output = format!("{}\n", current_dir.to_string_lossy());
             write_stdout(stdout, &pwd_output);
         }
     }

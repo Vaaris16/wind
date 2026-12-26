@@ -28,13 +28,13 @@ impl Command for CustomCommand {
                         write_stderr(stderr, &stderr_output);
                     }
                     Err(e) => {
-                        let err = format!("{}: failed to execute command", e);
+                        let err = format!("{}: failed to execute command\n", e);
                         write_stderr(stderr, &err);
                     }
                 }
             }
             None => {
-                let not_found = format!("{}: command not found", args[0]);
+                let not_found = format!("{}: command not found\n", args[0]);
                 write_stderr(stderr, &not_found);
             }
         };
