@@ -1,4 +1,4 @@
-use std::{env::current_dir, fmt::format};
+use std::env::current_dir;
 
 use crate::{
     command::Command,

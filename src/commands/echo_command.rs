@@ -7,7 +7,7 @@ impl Command for EchoCommand {
         &self,
         args: &[String],
         stdout: &mut dyn std::io::prelude::Write,
-        stderr: &mut dyn std::io::prelude::Write,
+        _stderr: &mut dyn std::io::prelude::Write,
     ) {
         if args.len() == 1 {
             write_stdout(stdout, "\n");

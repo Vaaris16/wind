@@ -21,7 +21,7 @@ pub fn get_executable(exe_name: &str) -> Option<PathBuf> {
 }
 
 pub fn write_stderr(stderr: &mut dyn Write, output: &str) {
-    stderr.write_all(output.as_bytes());
+    stderr.write_all(output.as_bytes()).unwrap();
 }
 
 pub fn write_stdout(stdout: &mut dyn Write, output: &str) {
