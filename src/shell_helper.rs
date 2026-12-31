@@ -1,0 +1,59 @@
+use std::borrow::Cow;
+
+use rustyline::{
+    Helper,
+    completion::{Completer, extract_word},
+    highlight::Highlighter,
+    hint::Hinter,
+    validate::Validator,
+};
+
+pub struct ShellHelper {
+    pub words: Vec<String>,
+}
+
+impl Completer for ShellHelper {
+    type Candidate = String;
+    fn complete(
+        &self,
+        line: &str,
+        pos: usize,
+        _ctx: &rustyline::Context<'_>,
+    ) -> rustyline::Result<(usize, Vec<Self::Candidate>)> {
+        let (s, word) = extract_word(line, pos, None, |c| c == ' ');
+
+        let candidate: Vec<String> = self
+            .words
+            .iter()
+            .filter(|w| w.starts_with(word))
+            .map(|w| format!("{w} "))
+            .collect();
+
+        Ok((s, candidate))
+    }
+}
+
+impl Hinter for ShellHelper {
+    type Hint = String;
+    fn hint(&self, _line: &str, _pos: usize, _ctx: &rustyline::Context<'_>) -> Option<Self::Hint> {
+        None
+    }
+}
+
+impl Highlighter for ShellHelper {
+    fn highlight<'l>(&self, line: &'l str, _pos: usize) -> std::borrow::Cow<'l, str> {
+        Cow::Borrowed(line)
+    }
+
+    fn highlight_char(
+        &self,
+        _line: &str,
+        _pos: usize,
+        _kind: rustyline::highlight::CmdKind,
+    ) -> bool {
+        false
+    }
+}
+
+impl Validator for ShellHelper {}
+impl Helper for ShellHelper {}
