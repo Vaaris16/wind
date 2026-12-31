@@ -21,6 +21,7 @@ This led me to build my first-ever lexer, which became an important part of Wind
 **Dependencies**
 
 - is_executable (v1.0.6) — Used to check whether a file is executable.
+- rustyline (19.0.0) - Used to implement autocomplete. 
 
 **Build system**
 
@@ -32,6 +33,10 @@ All implementation and coding decisions were made by me.
 
 ## Demo
 
+**Latest Demo**
+https://github.com/user-attachments/assets/91c97564-9c2f-4044-9316-719da486f835
+
+**Demos**
 https://github.com/user-attachments/assets/a82785e5-44d5-49fc-9007-c1ad173f3402
 
 <img src="assets/demo-1-image.png" alt="Demo 1" style="width: 90%; height: 90%;" />
