@@ -29,6 +29,10 @@ impl Completer for ShellHelper {
             .map(|w| format!("{w} "))
             .collect();
 
+        if candidate.is_empty() {
+            print!("\x07");
+        }
+
         Ok((s, candidate))
     }
 }
