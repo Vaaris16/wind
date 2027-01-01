@@ -8,6 +8,8 @@ use rustyline::{
     validate::Validator,
 };
 
+use crate::get_file_completions;
+
 pub struct ShellHelper {
     pub words: Vec<String>,
 }
@@ -20,10 +22,11 @@ impl Completer for ShellHelper {
         pos: usize,
         _ctx: &rustyline::Context<'_>,
     ) -> rustyline::Result<(usize, Vec<Self::Candidate>)> {
+        let mut autocomplete_words = get_file_completions();
+        autocomplete_words.extend(self.words.clone());
         let (s, word) = extract_word(line, pos, None, |c| c == ' ');
 
-        let candidate: Vec<String> = self
-            .words
+        let candidate: Vec<String> = autocomplete_words
             .iter()
             .filter(|w| w.starts_with(word))
             .map(|w| format!("{w} "))

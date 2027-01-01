@@ -50,6 +50,17 @@ fn main() {
     }
 }
 
+pub fn get_file_completions() -> Vec<String> {
+    let Ok(entries) = fs::read_dir(".") else {
+        return Vec::new();
+    };
+
+    entries
+        .flatten()
+        .filter_map(|f| f.file_name().into_string().ok())
+        .collect()
+}
+
 fn get_commands() -> Vec<String> {
     let mut builtin_commands: Vec<String> =
         BUILTIN_COMMANDS.iter().map(|s| s.to_string()).collect();
