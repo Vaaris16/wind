@@ -1,4 +1,4 @@
-use std::borrow::Cow;
+use std::{borrow::Cow, path::Path};
 
 use rustyline::{
     Helper,
@@ -22,9 +22,14 @@ impl Completer for ShellHelper {
         pos: usize,
         _ctx: &rustyline::Context<'_>,
     ) -> rustyline::Result<(usize, Vec<Self::Candidate>)> {
-        let mut autocomplete_words = get_file_completions();
-        autocomplete_words.extend(self.words.clone());
         let (s, word) = extract_word(line, pos, None, |c| c == ' ');
+        let dir = Path::new(&word)
+            .parent()
+            .filter(|p| p != &Path::new(""))
+            .unwrap_or_else(|| Path::new("."));
+
+        let mut autocomplete_words = get_file_completions(&dir.to_string_lossy());
+        autocomplete_words.extend(self.words.clone());
 
         let candidate: Vec<String> = autocomplete_words
             .iter()

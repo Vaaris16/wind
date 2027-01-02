@@ -1,6 +1,7 @@
 use std::{
     env, fs,
     io::{self, Write},
+    path::Path,
 };
 
 use is_executable::is_executable;
@@ -50,15 +51,23 @@ fn main() {
     }
 }
 
-pub fn get_file_completions() -> Vec<String> {
-    let Ok(entries) = fs::read_dir(".") else {
+pub fn get_file_completions(dir: &str) -> Vec<String> {
+    let Ok(entries) = fs::read_dir(dir) else {
         return Vec::new();
     };
+    let mut file_names: Vec<String> = Vec::new();
 
-    entries
-        .flatten()
-        .filter_map(|f| f.file_name().into_string().ok())
-        .collect()
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        let filename = if dir == Path::new(".") {
+            name
+        } else {
+            format!("{}/{}", dir, name)
+        };
+        file_names.push(filename);
+    }
+
+    file_names
 }
 
 fn get_commands() -> Vec<String> {
